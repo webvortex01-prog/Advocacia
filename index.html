@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel & Associados | Advocacia de Alta Performance</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@100;300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: linear-gradient(135deg, #c5a059 0%, #f1d392 50%, #c5a059 100%);
+            --gold-solid: #c5a059;
+            --dark-deep: #050505;
+            --dark-card: #0c0d12;
+            --marble: url('https://www.transparenttextures.com/patterns/black-linen.png');
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Scrollbar Personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark-deep); }
+        ::-webkit-scrollbar-thumb { background: var(--gold-solid); border-radius: 10px; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--dark-deep);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            background-image: var(--marble);
+        }
+
+        /* Estilos de Tipografia */
+        h1, h2, h3, .logo { font-family: 'Cinzel', serif; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* Loader */
+        #loader {
+            position: fixed; height: 100vh; width: 100vw; background: var(--dark-deep);
+            z-index: 9999; display: flex; justify-content: center; align-items: center;
+        }
+        .loader-logo { font-size: 2rem; color: var(--gold-solid); animation: pulse 2s infinite; }
+
+        @keyframes pulse { 0% { opacity: 0.2; } 50% { opacity: 1; } 100% { opacity: 0.2; } }
+
+        /* Navigation */
+        header {
+            position: fixed; top: 0; width: 100%; padding: 25px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: var(--transition);
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+        }
+        header.sticky { background: rgba(5, 5, 5, 0.98); padding: 15px 8%; border-bottom: 1px solid rgba(197,160,89,0.2); }
+
+        .logo { font-size: 1.6rem; font-weight: 900; background: var(--gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 35px; }
+        nav ul li a { color: #fff; text-decoration: none; font-size: 0.8rem; font-weight: 600; position: relative; padding-bottom: 5px; }
+        nav ul li a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--gold-solid); transition: 0.3s; }
+        nav ul li a:hover::after { width: 100%; }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh; width: 100%;
+            background: linear-gradient(rgba(5,5,5,0.7), rgba(5,5,5,0.7)), url('https://images.unsplash.com/photo-1453941403708-341ff5b46754?q=80&w=2070');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+        }
+
+        .hero-content h1 { font-size: clamp(2.5rem, 8vw, 5.5rem); margin-bottom: 20px; line-height: 1.1; }
+        .hero-content p { font-size: 1.2rem; color: #ccc; margin-bottom: 40px; max-width: 800px; margin-inline: auto; font-weight: 300; }
+
+        /* Buttons */
+        .btn-gold {
+            padding: 18px 45px; background: var(--gold); color: #000; text-decoration: none;
+            font-weight: 800; border-radius: 0; position: relative; transition: var(--transition);
+            display: inline-block; box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .btn-gold:hover { transform: scale(1.05); box-shadow: 0 15px 30px rgba(197, 160, 89, 0.4); }
+
+        /* Section Stats */
+        .stats { background: var(--dark-card); padding: 80px 8%; display: flex; justify-content: space-around; flex-wrap: wrap; border-bottom: 1px solid rgba(197,160,89,0.1); }
+        .stat-item { text-align: center; padding: 20px; }
+        .stat-item h2 { font-size: 3rem; color: var(--gold-solid); margin-bottom: 5px; }
+        .stat-item span { text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; color: #888; }
+
+        /* Areas Section */
+        .expertise { padding: 120px 8%; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header h2 { font-size: 3rem; margin-bottom: 15px; }
+        .gold-divider { width: 80px; height: 3px; background: var(--gold); margin: 0 auto; }
+
+        .expertise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .expertise-card {
+            background: var(--dark-card); padding: 50px; border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition); cursor: pointer; position: relative; overflow: hidden;
+        }
+        .expertise-card::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(197,160,89,0.1), transparent);
+            transition: 0.5s;
+        }
+        .expertise-card:hover::before { left: 100%; }
+        .expertise-card:hover { border-color: var(--gold-solid); transform: translateY(-15px); }
+        .expertise-card i { font-size: 2.5rem; color: var(--gold-solid); margin-bottom: 25px; }
+        .expertise-card h3 { margin-bottom: 20px; font-size: 1.5rem; }
+        .expertise-card p { color: #888; font-size: 0.95rem; line-height: 1.8; }
+
+        /* Philosophy Section */
+        .philosophy {
+            padding: 120px 8%; background: linear-gradient(rgba(5,5,5,0.9), rgba(5,5,5,0.9)), url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=2070');
+            background-size: cover; background-attachment: fixed; display: flex; align-items: center; gap: 80px;
+        }
+        .phil-img { width: 50%; height: 600px; background: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=2070') center/cover; border: 1px solid var(--gold-solid); position: relative; }
+        .phil-img::after { content: ''; position: absolute; top: 20px; left: 20px; width: 100%; height: 100%; border: 1px solid var(--gold-solid); z-index: -1; }
+        .phil-text { width: 50%; }
+
+        /* FAQ Section */
+        .faq { padding: 120px 8%; background: var(--dark-deep); }
+        .faq-container { max-width: 900px; margin: 0 auto; }
+        .faq-item { margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05); }
+        .faq-question {
+            padding: 25px; display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; background: var(--dark-card); transition: 0.3s;
+        }
+        .faq-question:hover { background: #16171d; }
+        .faq-question h4 { font-size: 1.1rem; font-weight: 500; }
+        .faq-answer { padding: 0 25px; max-height: 0; overflow: hidden; transition: 0.5s cubic-bezier(0,1,0,1); background: var(--dark-card); }
+        .faq-item.active .faq-answer { max-height: 1000px; padding: 0 25px 25px; }
+        .faq-item.active i { transform: rotate(180deg); color: var(--gold-solid); }
+
+        /* Footer */
+        footer { padding: 100px 8% 50px; background: #000; border-top: 1px solid rgba(197,160,89,0.2); }
+        .footer-main { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 60px; margin-bottom: 80px; }
+        .footer-about h2 { margin-bottom: 25px; }
+        .footer-about p { color: #666; margin-bottom: 25px; font-size: 0.9rem; }
+        .footer-links h4 { margin-bottom: 25px; color: var(--gold-solid); }
+        .footer-links ul { list-style: none; }
+        .footer-links ul li { margin-bottom: 15px; }
+        .footer-links ul li a { color: #666; text-decoration: none; transition: 0.3s; font-size: 0.9rem; }
+        .footer-links ul li a:hover { color: #fff; padding-left: 10px; }
+        
+        .footer-bottom { border-top: 1px solid #111; padding-top: 40px; text-align: center; color: #444; font-size: 0.8rem; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 1024px) {
+            .philosophy { flex-direction: column; }
+            .phil-img, .phil-text { width: 100%; }
+            .footer-main { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            header nav { display: none; }
+            .hero-content h1 { font-size: 3rem; }
+            .footer-main { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-logo">DANIEL & ASSOCIADOS</div>
+    </div>
+
+    <header id="navbar">
+        <a href="#" class="logo">DANIEL & ASSOCIADOS</a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">INÍCIO</a></li>
+                <li><a href="#experiencia">EXPERTISE</a></li>
+                <li><a href="#filosofia">FILOSOFIA</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contato">CONTATO</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content" data-aos="zoom-in" data-aos-duration="1500">
+            <p style="letter-spacing: 5px; color: var(--gold-solid); margin-bottom: 10px;">EXCELLENCE IN JUSTICE</p>
+            <h1>AQUI SE CONSTRÓI A<br>JUSTIÇA SUPREMA.</h1>
+            <p>Estratégias jurídicas irrevogáveis para proteger seu legado e patrimônio. Não somos um escritório comum. Somos a sua última linha de defesa.</p>
+            <a href="#contato" class="btn-gold">AGENDAR CONSULTA DE ALTA PERFORMANCE</a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-item" data-aos="fade-up">
+            <h2>+15</h2>
+            <span>Anos de Tradição</span>
+        </div>
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+            <h2>98%</h2>
+            <span>Casos de Sucesso</span>
+        </div>
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="400">
+            <h2>5k+</h2>
+            <span>Clientes Atendidos</span>
+        </div>
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="600">
+            <h2>R$ 1B</h2>
+            <span>Em Patrimônio Protegido</span>
+        </div>
+    </section>
+
+    <section id="experiencia" class="expertise">
+        <div class="section-header" data-aos="fade-down">
+            <h2>Domínios de Excelência</h2>
+            <div class="gold-divider"></div>
+        </div>
+        <div class="expertise-grid">
+            <div class="expertise-card" data-aos="flip-left">
+                <i class="fas fa-building-columns"></i>
+                <h3>Direito Empresarial</h3>
+                <p>Blindagem de ativos, fusões complexas e consultoria preventiva para grandes corporações.</p>
+            </div>
+            <div class="expertise-card" data-aos="flip-left" data-aos-delay="200">
+                <i class="fas fa-hand-holding-dollar"></i>
+                <h3>Blindagem Patrimonial</h3>
+                <p>Estruturação de holdings e proteção internacional contra riscos jurídicos e financeiros.</p>
+            </div>
+            <div class="expertise-card" data-aos="flip-left" data-aos-delay="400">
+                <i class="fas fa-gavel"></i>
+                <h3>Contencioso Estratégico</h3>
+                <p>Defesa agressiva em tribunais superiores para casos de alta complexidade.</p>
+            </div>
+            <div class="expertise-card" data-aos="flip-left" data-aos-delay="600">
+                <i class="fas fa-users-rays"></i>
+                <h3>Planejamento Sucessório</h3>
+                <p>Preservação do patrimônio familiar e transição de legado com mínima carga tributária.</p>
+            </div>
+            <div class="expertise-card" data-aos="flip-left" data-aos-delay="800">
+                <i class="fas fa-shield-halved"></i>
+                <h3>Compliance & Ética</h3>
+                <p>Garantia de conformidade com as leis mais rigorosas do mercado global.</p>
+            </div>
+            <div class="expertise-card" data-aos="flip-left" data-aos-delay="1000">
+                <i class="fas fa-scale-balanced"></i>
+                <h3>Direito Agronegócio</h3>
+                <p>Especialização no setor motor do Brasil, protegendo terras e produções.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="filosofia" class="philosophy">
+        <div class="phil-img" data-aos="fade-right"></div>
+        <div class="phil-text" data-aos="fade-left">
+            <h2 style="font-size: 2.5rem; margin-bottom: 30px;">O Caminho da Vitória</h2>
+            <p style="font-size: 1.1rem; color: #aaa; margin-bottom: 30px;">
+                No Daniel & Associados, não trabalhamos com incertezas. Cada processo é uma batalha planejada com rigor matemático. Nossa filosofia une a tradição jurídica com a tecnologia de dados para prever cenários e garantir resultados.
+            </p>
+            <div style="border-left: 3px solid var(--gold-solid); padding-left: 20px;">
+                <p style="font-style: italic; font-size: 1.2rem;">"A justiça tarda apenas para quem não tem a estratégia correta. Nós somos a estratégia."</p>
+                <p style="margin-top: 10px; color: var(--gold-solid); font-weight: 700;">— Renan Daniel, Sócio Fundador</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq">
+        <div class="section-header">
+            <h2>Perguntas de Alto Nível</h2>
+            <div class="gold-divider"></div>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Qual o diferencial do atendimento exclusivo?</h4>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Cada cliente possui um canal direto com um sócio sênior. Não trabalhamos com intermediários para casos de alta performance, garantindo sigilo absoluto e rapidez nas decisões.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Como é feito o cálculo de honorários?</h4>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Nossos honorários são baseados no valor agregado e na complexidade da causa. Trabalhamos com modelos de Retainer e Success Fee para alinhar nossos interesses aos resultados do cliente.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>O escritório atua em causas internacionais?</h4>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Sim, possuímos parcerias estratégicas em hubs jurídicos internacionais como Londres, Miami e Lisboa para proteção de ativos globais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="footer-main">
+            <div class="footer-about">
+                <h2 class="logo">DANIEL & ASSOCIADOS</h2>
+                <p>A excelência jurídica que o seu legado exige. Sediados em Campo Verde, Mato Grosso, atuando onde a justiça for necessária.</p>
+                <div class="socials">
+                    <a href="#" style="color: var(--gold-solid); margin-right: 20px; font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color: var(--gold-solid); margin-right: 20px; font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" style="color: var(--gold-solid); font-size: 1.5rem;"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Práticas</h4>
+                <ul>
+                    <li><a href="#">Corporativo</a></li>
+                    <li><a href="#">Tributário</a></li>
+                    <li><a href="#">Patrimonial</a></li>
+                    <li><a href="#">Agronegócio</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="#">Privacidade</a></li>
+                    <li><a href="#">Carreiras</a></li>
+                    <li><a href="#">Notícias</a></li>
+                    <li><a href="#">Portal do Cliente</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Sede Suprema</h4>
+                <p style="color: #666; font-size: 0.9rem;">Av. das Nações, 1000<br>Centro Empresarial Ouro<br>Campo Verde - MT</p>
+                <p style="color: var(--gold-solid); font-weight: 700; margin-top: 15px;">+55 (66) 9999-DANIEL</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Daniel & Associados | Desenvolvido por RD Solutions Digital.
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializar Animações
+        AOS.init({ duration: 1000, once: true });
+
+        // Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+            }, 1500);
+        });
+
+        // Header Sticky
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('navbar');
+            header.classList.toggle('sticky', window.scrollY > 50);
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
